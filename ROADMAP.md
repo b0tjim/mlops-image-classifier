@@ -6,7 +6,7 @@ The model follows the CNN from [b0tjim/vehicle-animal-classifier](https://github
 Work top to bottom, one or two small steps at a time.
 
 ## Foundation
-- [ ] 1. Project skeleton: `pyproject.toml` (Python 3.12, FastAPI, pytest, ruff), `.gitignore`, `.env.example`, MIT `LICENSE`, short README stub
+- [x] 1. Project skeleton: `pyproject.toml` (Python 3.11+, FastAPI, pytest, ruff), `.gitignore`, `.env.example`, MIT `LICENSE`, short README stub
 - [ ] 2. `training/model.py`: build the CNN (same architecture as the original project) as a reusable `build_model()` function, with a unit test that checks input/output shapes
 - [ ] 3. `training/train.py`: CLI to train and save a model (`--epochs`, `--subset` for quick runs, `--out`), with CIFAR-10 loading and normalization
 - [ ] 4. Model versioning layout: `models/<version>/model.keras` plus `metadata.json` (version, classes, test accuracy, sha256, trained_at, git commit) written by `train.py`
