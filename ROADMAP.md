@@ -8,7 +8,7 @@ Work top to bottom, one or two small steps at a time.
 ## Foundation
 - [x] 1. Project skeleton: `pyproject.toml` (Python 3.11+, FastAPI, pytest, ruff), `.gitignore`, `.env.example`, MIT `LICENSE`, short README stub
 - [x] 2. `training/model.py`: build the CNN (same architecture as the original project) as a reusable `build_model()` function, with a unit test that checks input/output shapes
-- [ ] 3. `training/train.py`: CLI to train and save a model (`--epochs`, `--subset` for quick runs, `--out`), with CIFAR-10 loading and normalization
+- [x] 3. `training/train.py`: CLI to train and save a model (`--epochs`, `--subset` for quick runs, `--out`), with CIFAR-10 loading and normalization
 - [ ] 4. Model versioning layout: `models/<version>/model.keras` plus `metadata.json` (version, classes, test accuracy, sha256, trained_at, git commit) written by `train.py`
 - [ ] 5. Train a tiny `v0` model (few epochs, small subset) and commit it with its metadata so the API and tests have a real artifact (document its low accuracy honestly)
 
