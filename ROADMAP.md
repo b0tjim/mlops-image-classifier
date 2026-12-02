@@ -13,7 +13,7 @@ Work top to bottom, one or two small steps at a time.
 - [x] 5. Manual `Train model` GitHub Actions workflow (the dev sandbox can't download CIFAR-10) and use it to train a tiny `v0` model (few epochs, small subset), committed with its metadata so the API and tests have a real artifact (document its low accuracy honestly)
 
 ## Serving API
-- [ ] 6. `app/model_loader.py`: load the model chosen by the `MODEL_VERSION` env var, verify the sha256 against metadata, and fail fast if it doesn't match
+- [x] 6. `app/model_loader.py`: load the model chosen by the `MODEL_VERSION` env var, verify the sha256 against metadata, and fail fast if it doesn't match
 - [ ] 7. `app/main.py`: FastAPI app with `GET /health` and `GET /model` (active version + metadata)
 - [ ] 8. `POST /predict`: accept an image upload, resize to 32x32 RGB with Pillow, and return the top-3 classes with probabilities. Reject non-images and oversized files with a 4xx
 - [ ] 9. Inference tests: pytest with sample images in `tests/fixtures/` that checks response shape, top-3 ordering, and error cases
