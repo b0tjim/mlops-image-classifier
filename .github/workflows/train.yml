@@ -1,0 +1,46 @@
+# Manually train a model version on a GitHub runner and commit models/<version>/.
+# Training runs here because the runner can download CIFAR-10 and has the compute.
+name: Train model
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Model version folder, e.g. v0"
+        required: true
+      epochs:
+        description: "Training epochs"
+        default: "3"
+      subset:
+        description: "Use only N training images (blank = full dataset)"
+        default: ""
+
+permissions:
+  contents: write  # to commit the new model folder
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e .
+      - name: Train
+        env:
+          VERSION: ${{ inputs.version }}
+          EPOCHS: ${{ inputs.epochs }}
+          SUBSET: ${{ inputs.subset }}
+        run: python -m training.train --version "$VERSION" --epochs "$EPOCHS" ${SUBSET:+--subset "$SUBSET"}
+      - name: Commit model
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add "models/$VERSION"
+          git commit -m "feat: add trained model $VERSION"
+          git push
