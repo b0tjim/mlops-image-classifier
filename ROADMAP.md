@@ -10,7 +10,7 @@ Work top to bottom, one or two small steps at a time.
 - [x] 2. `training/model.py`: build the CNN (same architecture as the original project) as a reusable `build_model()` function, with a unit test that checks input/output shapes
 - [x] 3. `training/train.py`: CLI to train and save a model (`--epochs`, `--subset` for quick runs, `--out`), with CIFAR-10 loading and normalization
 - [x] 4. Model versioning layout: `models/<version>/model.keras` plus `metadata.json` (version, classes, test accuracy, sha256, trained_at, git commit) written by `train.py`
-- [ ] 5. Manual `Train model` GitHub Actions workflow (the dev sandbox can't download CIFAR-10) and use it to train a tiny `v0` model (few epochs, small subset), committed with its metadata so the API and tests have a real artifact (document its low accuracy honestly)
+- [x] 5. Manual `Train model` GitHub Actions workflow (the dev sandbox can't download CIFAR-10) and use it to train a tiny `v0` model (few epochs, small subset), committed with its metadata so the API and tests have a real artifact (document its low accuracy honestly)
 
 ## Serving API
 - [ ] 6. `app/model_loader.py`: load the model chosen by the `MODEL_VERSION` env var, verify the sha256 against metadata, and fail fast if it doesn't match

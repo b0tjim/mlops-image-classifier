@@ -17,6 +17,18 @@ cp .env.example .env
 ruff check .
 ```
 
+## Models
+
+Each trained model lives in an immutable `models/<version>/` folder with a
+`metadata.json` (classes, test accuracy, sha256, trained_at, git commit).
+Models are trained by the manual **Train model** GitHub Actions workflow
+(`.github/workflows/train.yml`), which downloads CIFAR-10 on the runner and commits
+the new folder.
+
+| Version | Training run | Test accuracy | Notes |
+|---------|--------------|---------------|-------|
+| `v0` | 3 epochs, 5,000 images | 10.1% (chance level) | Placeholder artifact so the API and tests have a real model. Not useful for predictions. |
+
 ## License
 
 MIT
