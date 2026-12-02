@@ -1,8 +1,12 @@
+import hashlib
+import json
+
 import numpy as np
+import pytest
 from tensorflow import keras
 
 from training.model import CLASSES, INPUT_SHAPE
-from training.train import normalize, train
+from training.train import main, normalize, train, write_metadata
 
 
 def test_normalize_scales_to_unit_range():
@@ -22,3 +26,23 @@ def test_train_saves_loadable_model(tmp_path):
 
     assert 0.0 <= accuracy <= 1.0
     assert keras.models.load_model(out).output_shape == (None, len(CLASSES))
+
+
+def test_write_metadata_records_version_and_checksum(tmp_path):
+    model_path = tmp_path / "v9" / "model.keras"
+    model_path.parent.mkdir()
+    model_path.write_bytes(b"fake model bytes")
+
+    meta = json.loads(write_metadata(model_path, "v9", 0.12345).read_text())
+
+    assert meta["version"] == "v9"
+    assert meta["classes"] == CLASSES
+    assert meta["test_accuracy"] == 0.1235
+    assert meta["sha256"] == hashlib.sha256(b"fake model bytes").hexdigest()
+    assert {"trained_at", "git_commit"} <= meta.keys()
+
+
+def test_main_refuses_to_overwrite_a_version(tmp_path):
+    (tmp_path / "v0").mkdir()
+    with pytest.raises(SystemExit):
+        main(["--version", "v0", "--models-dir", str(tmp_path)])
