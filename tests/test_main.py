@@ -58,3 +58,14 @@ def test_predict_rejects_oversized_file(client):
 
 def test_predict_requires_file(client):
     assert client.post("/predict").status_code == 422
+
+
+def test_metrics_counts_requests_and_predictions(client):
+    with open(FIXTURES / "red.png", "rb") as f:
+        client.post("/predict", files={"file": ("red.png", f, "image/png")})
+
+    body = client.get("/metrics").text
+
+    assert 'http_requests_total{method="POST",path="/predict",status="200"}' in body
+    assert "http_request_duration_seconds_bucket" in body
+    assert 'predictions_total{label="' in body and 'model_version="v0"' in body

@@ -7,6 +7,8 @@ import numpy as np
 from fastapi import FastAPI, HTTPException, Request, UploadFile
 from PIL import Image, UnidentifiedImageError
 
+from app.metrics import PREDICTIONS, metrics_middleware
+from app.metrics import router as metrics_router
 from app.model_loader import load_model
 from training.train import normalize
 
@@ -21,6 +23,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="mlops-image-classifier", lifespan=lifespan)
+app.include_router(metrics_router)
+app.middleware("http")(metrics_middleware)
 
 
 @app.get("/health")
@@ -50,6 +54,7 @@ async def predict(request: Request, file: UploadFile) -> dict:
     probs = loaded.model.predict(batch, verbose=0)[0]
     classes = loaded.metadata["classes"]
     top3 = np.argsort(probs)[::-1][:3]
+    PREDICTIONS.labels(loaded.version, classes[top3[0]]).inc()
     return {
         "model_version": loaded.version,
         "predictions": [

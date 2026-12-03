@@ -17,7 +17,7 @@ Work top to bottom, one or two small steps at a time.
 - [x] 7. `app/main.py`: FastAPI app with `GET /health` and `GET /model` (active version + metadata)
 - [x] 8. `POST /predict`: accept an image upload, resize to 32x32 RGB with Pillow, and return the top-3 classes with probabilities. Reject non-images and oversized files with a 4xx
 - [x] 9. Inference tests: pytest with sample images in `tests/fixtures/` that checks response shape, top-3 ordering, and error cases
-- [ ] 10. Prometheus `/metrics`: request count/latency plus a `predictions_total{model_version,label}` counter
+- [x] 10. Prometheus `/metrics`: request count/latency plus a `predictions_total{model_version,label}` counter
 
 ## Container & CI
 - [ ] 11. Multi-stage `Dockerfile` (CPU-only TensorFlow, non-root user, healthcheck) and `docker-compose.yml` for local runs
