@@ -15,6 +15,8 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 cp .env.example .env
 ruff check .
+pytest
+uvicorn app.main:app --reload   # http://localhost:8000/health and /model
 ```
 
 ## Models

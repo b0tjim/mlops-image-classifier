@@ -14,7 +14,7 @@ Work top to bottom, one or two small steps at a time.
 
 ## Serving API
 - [x] 6. `app/model_loader.py`: load the model chosen by the `MODEL_VERSION` env var, verify the sha256 against metadata, and fail fast if it doesn't match
-- [ ] 7. `app/main.py`: FastAPI app with `GET /health` and `GET /model` (active version + metadata)
+- [x] 7. `app/main.py`: FastAPI app with `GET /health` and `GET /model` (active version + metadata)
 - [ ] 8. `POST /predict`: accept an image upload, resize to 32x32 RGB with Pillow, and return the top-3 classes with probabilities. Reject non-images and oversized files with a 4xx
 - [ ] 9. Inference tests: pytest with sample images in `tests/fixtures/` that checks response shape, top-3 ordering, and error cases
 - [ ] 10. Prometheus `/metrics`: request count/latency plus a `predictions_total{model_version,label}` counter
