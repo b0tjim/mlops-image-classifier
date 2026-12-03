@@ -17,6 +17,7 @@ cp .env.example .env
 ruff check .
 pytest
 uvicorn app.main:app --reload   # http://localhost:8000/health and /model
+curl -F "file=@tests/fixtures/red.png" http://localhost:8000/predict   # top-3 classes
 ```
 
 ## Models
