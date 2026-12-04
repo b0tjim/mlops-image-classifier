@@ -21,7 +21,7 @@ Work top to bottom, one or two small steps at a time.
 
 ## Container & CI
 - [x] 11. Multi-stage `Dockerfile` (CPU-only TensorFlow, non-root user, healthcheck) and `docker-compose.yml` for local runs
-- [ ] 12. GitHub Actions CI: ruff + pytest on every push/PR
+- [x] 12. GitHub Actions CI: ruff + pytest on every push/PR
 - [ ] 13. CI inference job: build the image, start the container, POST a fixture image to `/predict`, and assert a valid JSON prediction
 - [ ] 14. Dependabot for pip, Docker and GitHub Actions
 
