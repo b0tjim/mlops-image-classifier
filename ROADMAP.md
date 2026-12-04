@@ -22,8 +22,8 @@ Work top to bottom, one or two small steps at a time.
 ## Container & CI
 - [x] 11. Multi-stage `Dockerfile` (CPU-only TensorFlow, non-root user, healthcheck) and `docker-compose.yml` for local runs
 - [x] 12. GitHub Actions CI: ruff + pytest on every push/PR
-- [ ] 13. CI inference job: build the image, start the container, POST a fixture image to `/predict`, and assert a valid JSON prediction
-- [ ] 14. Dependabot for pip, Docker and GitHub Actions
+- [x] 13. CI inference job: build the image, start the container, POST a fixture image to `/predict`, and assert a valid JSON prediction
+- [x] 14. Dependabot for pip, Docker and GitHub Actions
 
 ## Model lifecycle
 - [ ] 15. Train a better `v1` model (more epochs, full data) and record its accuracy in metadata. If it's too big for git, attach it to a GitHub Release and download it with a checksum check

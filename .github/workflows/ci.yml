@@ -31,3 +31,26 @@ jobs:
           cache: pip
       - run: pip install -e ".[dev]"
       - run: pytest
+
+  inference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t mlops-image-classifier:ci .
+      - run: docker run -d --name api -p 8000:8000 mlops-image-classifier:ci
+      - name: Wait for /health
+        run: |
+          for i in $(seq 60); do
+            curl -fs http://localhost:8000/health && exit 0
+            sleep 2
+          done
+          docker logs api
+          exit 1
+      - name: POST a fixture image to /predict
+        run: |
+          curl -fs -F "file=@tests/fixtures/red.png" http://localhost:8000/predict | tee response.json
+          jq -e '.model_version == "v0"
+                 and (.predictions | length) == 3
+                 and all(.predictions[]; (.label | type) == "string" and .probability >= 0 and .probability <= 1)' response.json
+      - if: failure()
+        run: docker logs api
