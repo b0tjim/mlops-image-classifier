@@ -28,7 +28,7 @@ Work top to bottom, one or two small steps at a time.
 ## Model lifecycle
 - [x] 15. Train a better `v1` model (more epochs, full data) and record its accuracy in metadata (small enough to keep in git: 6.7 MB)
 - [x] 16. `scripts/evaluate.py`: evaluate a model version on the CIFAR-10 test set and write precision/recall/F1 + confusion matrix to `models/<version>/eval.json`
-- [ ] 17. Promotion rule: a small script/CI check that refuses to switch the default `MODEL_VERSION` unless the new version's accuracy is >= the current one
+- [x] 17. Promotion rule: a small script/CI check that refuses to switch the default `MODEL_VERSION` unless the new version's accuracy is >= the current one
 - [ ] 18. Publish the image to GHCR on version tags (`v*`), tagged with both the app version and the model version
 
 ## Polish

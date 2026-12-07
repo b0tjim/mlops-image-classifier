@@ -32,6 +32,20 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest
 
+  promotion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      # Compare against the PR base, or the previous tip of main on push.
+      - run: python -m scripts.check_promotion --base "$BASE"
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+
   inference:
     runs-on: ubuntu-latest
     steps:
