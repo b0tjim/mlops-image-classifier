@@ -1,0 +1,19 @@
+{
+  "version": "v1",
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "test_accuracy": 0.8184,
+  "sha256": "b17a6a29e1230cada551932dc2e9ca2cd795fb687c89106696bfdd5ea9cde5ec",
+  "trained_at": "2026-12-07T15:07:19+00:00",
+  "git_commit": "2779becbe92eafd9b6d8a51d951416156c4405de"
+}
