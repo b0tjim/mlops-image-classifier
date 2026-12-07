@@ -32,6 +32,7 @@ the new folder.
 | Version | Training run | Test accuracy | Notes |
 |---------|--------------|---------------|-------|
 | `v0` | 3 epochs, 5,000 images | 10.1% (chance level) | Placeholder artifact so the API and tests have a real model. Not useful for predictions. |
+| `v1` | 15 epochs, full 50,000 images | 81.8% | Trained by the same workflow. 6.7 MB, so it stays in git. Not the default yet; promotion comes with the accuracy check in step 17. |
 
 ## License
 
