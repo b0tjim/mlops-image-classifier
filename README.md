@@ -6,9 +6,41 @@ model artifacts and a CI job that runs a real inference test.
 The model follows the CNN from my earlier project
 [vehicle-animal-classifier](https://github.com/b0tjim/vehicle-animal-classifier).
 
-> Work in progress. See [ROADMAP.md](ROADMAP.md) for what's done and what's next.
+## Architecture
 
-## Local setup
+```mermaid
+flowchart LR
+    subgraph Train["Train model workflow (manual, GitHub Actions)"]
+        D[CIFAR-10 download] --> T[training/train.py]
+    end
+    T --> A["models/v0, v1, .../<br/>model.keras + metadata.json<br/>(sha256, accuracy)"]
+    A --> E[scripts/evaluate.py<br/>eval.json]
+    A --> I["Docker image<br/>FastAPI + MODEL_VERSION"]
+    I --> P["/predict, /model, /health, /metrics"]
+    subgraph CI["CI on every push"]
+        L[ruff + pytest] --> S[build image, start container,<br/>POST fixture to /predict]
+        PR[promotion check:<br/>new default accuracy >= old]
+    end
+    I --> S
+    A --> PR
+    I -->|"v* tag"| G[GHCR image<br/>tagged app + model version]
+```
+
+## What it demonstrates
+
+- **Model versioning**: every model is an immutable `models/<version>/` folder with
+  metadata; the API picks one with `MODEL_VERSION` and refuses to start if the file's
+  sha256 doesn't match its metadata.
+- **Reproducible training in CI**: a manual workflow trains on the full dataset and
+  commits the new version, so training doesn't depend on my laptop.
+- **Serving**: FastAPI upload endpoint with input validation (size limit, non-image
+  rejection) and Prometheus metrics, including predictions per model version and label.
+- **Testing at two levels**: pytest inference tests against fixture images, plus a CI
+  job that runs the real Docker container and checks a prediction.
+- **Promotion gate**: CI blocks switching the default model to a less accurate one.
+- **Release**: version tags publish the image to GHCR.
+
+## Run it locally
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -16,10 +48,38 @@ pip install -e ".[dev]"
 cp .env.example .env
 ruff check .
 pytest
-uvicorn app.main:app --reload   # http://localhost:8000/health and /model
-curl -F "file=@tests/fixtures/red.png" http://localhost:8000/predict   # top-3 classes
-curl http://localhost:8000/metrics   # Prometheus: request count/latency, predictions_total
+MODEL_VERSION=v1 uvicorn app.main:app --reload   # http://localhost:8000/docs
 ```
+
+## Run it with Docker
+
+```bash
+docker compose up --build                     # serves the Dockerfile default (v0)
+MODEL_VERSION=v1 docker compose up --build    # serve the trained v1 model
+```
+
+## Sample request
+
+```bash
+curl -F "file=@tests/fixtures/red.png" http://localhost:8000/predict
+```
+
+Real response from `v1` for the solid-red fixture image (it isn't a CIFAR-10 object,
+so the model is unsure):
+
+```json
+{
+  "model_version": "v1",
+  "predictions": [
+    {"label": "airplane", "probability": 0.574},
+    {"label": "frog", "probability": 0.206},
+    {"label": "bird", "probability": 0.128}
+  ]
+}
+```
+
+Probabilities are rounded here; the API returns full floats. Other endpoints:
+`GET /health`, `GET /model` (active version + metadata), `GET /metrics` (Prometheus).
 
 ## Models
 

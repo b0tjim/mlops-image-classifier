@@ -32,5 +32,5 @@ Work top to bottom, one or two small steps at a time.
 - [x] 18. Publish the image to GHCR on version tags (`v*`), tagged with both the app version and the model version
 
 ## Polish
-- [ ] 19. README: Mermaid architecture diagram (train → versioned artifact → API container → CI inference test), what it demonstrates, how to run it locally and with Docker, sample `curl` request/response
+- [x] 19. README: Mermaid architecture diagram (train → versioned artifact → API container → CI inference test), what it demonstrates, how to run it locally and with Docker, sample `curl` request/response
 - [ ] 20. Status badges, `CHANGELOG.md`, and an annotated `v0.1.0` tag (verify the GHCR publish through the tag's Actions run)
