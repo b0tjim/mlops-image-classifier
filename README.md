@@ -1,5 +1,9 @@
 # mlops-image-classifier
 
+[![CI](https://github.com/b0tjim/mlops-image-classifier/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/b0tjim/mlops-image-classifier/actions/workflows/ci.yml)
+[![Release](https://github.com/b0tjim/mlops-image-classifier/actions/workflows/release.yml/badge.svg)](https://github.com/b0tjim/mlops-image-classifier/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/github/license/b0tjim/mlops-image-classifier)](LICENSE)
+
 Serves a CIFAR-10 image classifier behind a FastAPI API in Docker, with versioned
 model artifacts and a CI job that runs a real inference test.
 
